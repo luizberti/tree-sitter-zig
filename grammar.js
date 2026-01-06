@@ -413,8 +413,6 @@ module.exports = grammar({
       $.unary_expression,
       $.binary_expression,
       $.comptime_expression,
-      $.async_expression,
-      $.await_expression,
       $.nosuspend_expression,
       $.continue_expression,
       $.resume_expression,
@@ -454,7 +452,7 @@ module.exports = grammar({
       $.expression,
       ')',
     ),
-    asm_clobbers: $ => seq(':', optionalCommaSep(choice($.string, $.multiline_string))),
+    asm_clobbers: $ => seq(':', $.expression),
 
     if_expression: $ => prec.right(seq(
       $._if_prefix,
@@ -537,10 +535,6 @@ module.exports = grammar({
     },
 
     comptime_expression: $ => prec.right(seq('comptime', $.expression)),
-
-    async_expression: $ => prec.right(seq('async', $.expression)),
-
-    await_expression: $ => prec.right(seq('await', $.expression)),
 
     nosuspend_expression: $ => prec.right(seq('nosuspend', $.expression)),
 
